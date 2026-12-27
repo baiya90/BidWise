@@ -1,0 +1,39 @@
+[project]
+name = "bidwise"
+version = "0.1.0"
+description = "BidWise Agent — 智能投标助手：多智能体 + RAG + Harness + 评测 + 可观测"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "apps/backend",
+    "packages/agents",
+    "packages/harness",
+    "packages/rag",
+    "packages/observability",
+    "packages/schemas",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "pytest>=8.0",
+    "mypy>=1.13",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,21 @@
+[project]
+name = "bidwise-agents"
+version = "0.1.0"
+description = "多智能体编排：Supervisor + 规划/检索/生成/评审（LangGraph）"
+requires-python = ">=3.11"
+dependencies = [
+    "bidwise-schemas",
+    "bidwise-harness",
+    "bidwise-rag",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.2",
+    "langgraph>=0.2",
+]
+
+[tool.uv.sources]
+bidwise-schemas = { workspace = true }
+bidwise-harness = { workspace = true }
+bidwise-rag = { workspace = true }
+
+[tool.uv]
+package = true

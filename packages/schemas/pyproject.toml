@@ -1,0 +1,11 @@
+[project]
+name = "bidwise-schemas"
+version = "0.1.0"
+description = "共享领域模型（pydantic）：招标需求 / 标书章节 / 评审结果 / 引用"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+]
+
+[tool.uv]
+package = true

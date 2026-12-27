@@ -1,0 +1,21 @@
+[project]
+name = "bidwise-backend"
+version = "0.1.0"
+description = "FastAPI 服务编排层（api 网关 + worker 长任务双入口）"
+requires-python = ">=3.11"
+dependencies = [
+    "bidwise-agents",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sse-starlette>=2.1",
+]
+
+[tool.uv.sources]
+bidwise-agents = { workspace = true }
+
+[tool.uv]
+package = true
+
+[project.scripts]
+bidwise-api = "bidwise_backend.api.main:run"
+bidwise-worker = "bidwise_backend.worker.main:run"

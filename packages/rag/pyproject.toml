@@ -1,0 +1,15 @@
+[project]
+name = "bidwise-rag"
+version = "0.1.0"
+description = "RAG 检索链路（切分 / embedding / 检索 / 重排）与评测"
+requires-python = ">=3.11"
+dependencies = [
+    "bidwise-schemas",
+    "langchain-core>=0.3",
+]
+
+[tool.uv.sources]
+bidwise-schemas = { workspace = true }
+
+[tool.uv]
+package = true

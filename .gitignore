@@ -1,0 +1,38 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.whl
+
+# ===== Node / 前端 =====
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ===== 环境与密钥 =====
+.env
+.env.*
+!.env.example
+
+# ===== 数据 =====
+# 原始招标文件/历史标书不入库（体积大），评测集入库
+data/docs/*
+!data/docs/.gitkeep
+data/vector_store/
+data/checkpoint.db
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

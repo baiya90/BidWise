@@ -1,0 +1,15 @@
+[project]
+name = "bidwise-harness"
+version = "0.1.0"
+description = "自研治理层：上下文管理 / 工具封装 / 执行隔离 / 权限 HITL / checkpoint 恢复"
+requires-python = ">=3.11"
+dependencies = [
+    "bidwise-schemas",
+    "pydantic>=2.7",
+]
+
+[tool.uv.sources]
+bidwise-schemas = { workspace = true }
+
+[tool.uv]
+package = true

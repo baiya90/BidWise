@@ -1,0 +1,12 @@
+[project]
+name = "bidwise-finetune"
+version = "0.1.0"
+description = "LoRA 微调验证（独立环境，含 torch/CUDA，不打进生产镜像）"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.3",
+    "transformers>=4.44",
+    "peft>=0.12",
+    "datasets>=2.20",
+    "accelerate>=0.33",
+]
