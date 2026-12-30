@@ -81,6 +81,10 @@ def load_config(config_path: str = None) -> dict:
         return _DEFAULT_CONFIG
 
 
+class SandboxDeniedError(Exception):
+    """命令被沙箱白名单拒绝时抛出。"""
+
+
 class Sandbox:
     """执行隔离：危险命令在受限子进程里跑，白名单三层校验 + 环境感知。"""
 
@@ -161,7 +165,7 @@ class Sandbox:
             - capture_output 捕获输出，不直接打到宿主控制台
         """
         if not self.is_safe_command(command):
-            raise PermissionError(f"命令被沙箱拒绝：{command}")
+            raise SandboxDeniedError(f"命令被沙箱拒绝：{command}")
 
         timeout = timeout if timeout is not None else self.policy.get("timeout", 10)
         try:
