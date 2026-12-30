@@ -30,6 +30,9 @@ data/docs/*
 data/vector_store/
 data/checkpoint.db
 
+# 沙箱工作目录（运行时产物）
+.sandbox/
+
 # ===== IDE / OS =====
 .idea/
 .vscode/

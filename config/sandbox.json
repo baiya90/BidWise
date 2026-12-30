@@ -1,0 +1,34 @@
+{
+  "allowed_commands": ["python", "ls", "dir", "cat", "type", "mkdir", "echo", "pwd"],
+  "denied_commands": ["rm", "del", "shutdown", "reboot", "format", "mkfs", "dd"],
+  "network_commands": ["curl", "wget", "ping", "nc", "ssh", "scp", "git"],
+  "forbidden_paths": [
+    "/etc",
+    "/root",
+    "/var",
+    "/usr",
+    "/bin",
+    "/sbin",
+    "/tmp",
+    "~/.ssh",
+    "c:\\windows",
+    "c:\\users",
+    "c:\\program files"
+  ],
+  "environments": {
+    "development": {
+      "isolation": "subprocess",
+      "allow_network": true,
+      "allow_paths": ["./.sandbox"],
+      "timeout": 10,
+      "memory_mb": 512
+    },
+    "production": {
+      "isolation": "docker",
+      "allow_network": false,
+      "allow_paths": ["/sandbox/workspace"],
+      "timeout": 5,
+      "memory_mb": 256
+    }
+  }
+}
